@@ -9,21 +9,21 @@ nohup: ignoring input
 
  :: Spring Boot ::                (v4.0.6)
 
-2026-04-27T01:35:50.771Z  INFO 2868 --- [           main] b.c.f.checkpoint.CheckpointApplication   : Starting CheckpointApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 2868 (/home/azureuser/checkpoint/target/checkpoint-0.0.1-SNAPSHOT.jar started by root in /home/azureuser/checkpoint)
-2026-04-27T01:35:50.784Z  INFO 2868 --- [           main] b.c.f.checkpoint.CheckpointApplication   : No active profile set, falling back to 1 default profile: "default"
-2026-04-27T01:35:52.409Z  INFO 2868 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-04-27T01:35:52.584Z  INFO 2868 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 145 ms. Found 2 JPA repository interfaces.
-2026-04-27T01:35:54.386Z  INFO 2868 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 80 (http)
-2026-04-27T01:35:54.410Z  INFO 2868 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-04-27T01:35:54.410Z  INFO 2868 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
-2026-04-27T01:35:54.486Z  INFO 2868 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3517 ms
-2026-04-27T01:35:55.104Z  INFO 2868 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-04-27T01:35:55.289Z  INFO 2868 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.12.Final
-2026-04-27T01:35:57.083Z  INFO 2868 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-04-27T01:35:57.194Z  INFO 2868 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-04-27T01:35:58.351Z  INFO 2868 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@713e7d9a
-2026-04-27T01:35:58.356Z  INFO 2868 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-04-27T01:35:58.729Z  INFO 2868 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-04-28T22:56:35.595Z  INFO 2993 --- [           main] b.c.f.checkpoint.CheckpointApplication   : Starting CheckpointApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 2993 (/home/azureuser/checkpoint/target/checkpoint-0.0.1-SNAPSHOT.jar started by root in /home/azureuser/checkpoint)
+2026-04-28T22:56:35.605Z  INFO 2993 --- [           main] b.c.f.checkpoint.CheckpointApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-04-28T22:56:37.242Z  INFO 2993 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-28T22:56:37.348Z  INFO 2993 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 88 ms. Found 2 JPA repository interfaces.
+2026-04-28T22:56:38.308Z  INFO 2993 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 80 (http)
+2026-04-28T22:56:38.332Z  INFO 2993 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-28T22:56:38.333Z  INFO 2993 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-04-28T22:56:38.384Z  INFO 2993 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2622 ms
+2026-04-28T22:56:38.718Z  INFO 2993 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-28T22:56:38.807Z  INFO 2993 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-04-28T22:56:39.666Z  INFO 2993 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-28T22:56:39.723Z  INFO 2993 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-28T22:56:40.596Z  INFO 2993 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7c3c3d67
+2026-04-28T22:56:40.599Z  INFO 2993 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-28T22:56:40.761Z  INFO 2993 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [jdbc:mysql://localhost:3306/db_alunos?createDatabaseIfNotExist=true]
 	Database driver: MySQL Connector/J
 	Database dialect: MySQLDialect
@@ -35,25 +35,15 @@ nohup: ignoring input
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-04-27T01:36:01.853Z  INFO 2868 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-04-27T01:36:02.059Z  INFO 2868 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-04-27T01:36:02.384Z  INFO 2868 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-28T22:56:42.460Z  INFO 2993 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-28T22:56:42.578Z  INFO 2993 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-04-28T22:56:42.720Z  INFO 2993 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
 Hibernate: select count(*) from alunos a1_0
 Hibernate: select count(*) from produtos p1_0
-2026-04-27T01:36:04.385Z  WARN 2868 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-04-27T01:36:05.467Z  INFO 2868 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 80 (http) with context path '/'
-2026-04-27T01:36:05.505Z  INFO 2868 --- [           main] b.c.f.checkpoint.CheckpointApplication   : Started CheckpointApplication in 15.787 seconds (process running for 16.822)
-2026-04-27T01:44:32.421Z  INFO 2868 --- [p-nio-80-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-04-27T01:44:32.422Z  INFO 2868 --- [p-nio-80-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-04-27T01:44:32.424Z  INFO 2868 --- [p-nio-80-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
-Hibernate: insert into produtos (estoque,nome,preco) values (?,?,?)
-Hibernate: select p1_0.id,p1_0.estoque,p1_0.nome,p1_0.preco from produtos p1_0 where p1_0.id=?
-Hibernate: update produtos set estoque=?,nome=?,preco=? where id=?
-Hibernate: select count(*) from produtos p1_0 where p1_0.id=?
-Hibernate: select p1_0.id,p1_0.estoque,p1_0.nome,p1_0.preco from produtos p1_0 where p1_0.id=?
-Hibernate: delete from produtos where id=?
-2026-04-27T01:50:00.280Z  INFO 2868 --- [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-04-27T01:50:00.315Z  INFO 2868 --- [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-04-27T01:50:00.397Z  INFO 2868 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-04-27T01:50:00.462Z  INFO 2868 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-04-27T01:50:00.622Z  INFO 2868 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-04-28T22:56:43.770Z  WARN 2993 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-28T22:56:43.800Z  INFO 2993 --- [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-04-28T22:56:44.390Z  INFO 2993 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 80 (http) with context path '/'
+2026-04-28T22:56:44.450Z  INFO 2993 --- [           main] b.c.f.checkpoint.CheckpointApplication   : Started CheckpointApplication in 9.914 seconds (process running for 11.042)
+2026-04-28T22:57:37.266Z  INFO 2993 --- [p-nio-80-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-28T22:57:37.267Z  INFO 2993 --- [p-nio-80-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-28T22:57:37.272Z  INFO 2993 --- [p-nio-80-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms

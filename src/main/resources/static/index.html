@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CP2 - DevOps FIAP</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; }
+    header { background: #1e293b; padding: 20px 40px; border-bottom: 2px solid #3b82f6; display: flex; align-items: center; gap: 16px; }
+    header h1 { font-size: 22px; color: #3b82f6; }
+    header span { font-size: 13px; color: #94a3b8; }
+    .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+    .tab { padding: 10px 24px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; border: 1px solid #334155; background: #1e293b; color: #94a3b8; transition: all 0.2s; }
+    .tab.active { background: #3b82f6; color: white; border-color: #3b82f6; }
+    .card { background: #1e293b; border-radius: 12px; padding: 24px; margin-bottom: 16px; border: 1px solid #334155; }
+    .card h2 { font-size: 16px; color: #3b82f6; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+    .get { background: #064e3b; color: #34d399; }
+    .post { background: #1e3a5f; color: #60a5fa; }
+    .put { background: #451a03; color: #fb923c; }
+    .delete { background: #450a0a; color: #f87171; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    input, textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: 14px; }
+    input:focus, textarea:focus { outline: none; border-color: #3b82f6; }
+    textarea { height: 100px; resize: vertical; font-family: monospace; }
+    button { padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    .btn-primary { background: #3b82f6; color: white; }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-danger { background: #ef4444; color: white; }
+    .btn-danger:hover { background: #dc2626; }
+    .response { margin-top: 16px; background: #0f172a; border-radius: 8px; padding: 16px; border: 1px solid #334155; }
+    .response pre { font-size: 13px; color: #4ade80; white-space: pre-wrap; word-break: break-all; }
+    .status { font-size: 12px; margin-bottom: 8px; }
+    .status.ok { color: #4ade80; }
+    .status.err { color: #f87171; }
+    .hidden { display: none; }
+    label { font-size: 13px; color: #94a3b8; margin-bottom: 4px; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>CP2 DevOps — FIAP</h1>
+      <span>Spring Boot + MySQL + Docker · Azure VM · 20.62.126.252</span>
+    </div>
+  </header>
+  <div class="container">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('alunos')">Alunos</div>
+      <div class="tab" onclick="switchTab('produtos')">Produtos</div>
+    </div>
+
+    <!-- ALUNOS -->
+    <div id="tab-alunos">
+      <div class="card">
+        <h2><span class="badge get">GET</span> Listar todos os alunos</h2>
+        <button class="btn-primary" onclick="req('GET','/alunos',null,'res-get-alunos')">Executar</button>
+        <div class="response hidden" id="res-get-alunos"><div class="status"></div><pre></pre></div>
+      </div>
+      <div class="card">
+        <h2><span class="badge get">GET</span> Buscar aluno por ID</h2>
+        <div style="margin-bottom:12px"><label>ID</label><input id="get-aluno-id" placeholder="Ex: 1" style="width:120px"></div>
+        <button class="btn-primary" onclick="req('GET','/alunos/'+v('get-aluno-id'),null,'res-getid-alunos')">Executar</button>
+        <div class="response hidden" id="res-getid-alunos"><div class="status"></div><pre></pre></div>
+      </div>
+      <div class="card">
+        <h2><span class="badge post">POST</span> Criar aluno</h2>
+        <div class="form-row">
+          <div><label>Nome</label><input id="post-aluno-nome" placeholder="Ex: João Silva"></div>
+          <div><label>Email</label><input id="post-aluno-email" placeholder="Ex: joao@fiap.com.br"></div>
+        </div>
+        <div><label>RM</label><input id="post-aluno-rm" placeholder="Ex: RM565492" style="width:200px"></div>
+        <br>
+        <button class="btn-primary" onclick="req('POST','/alunos',{nome:v('post-aluno-nome'),email:v('post-aluno-email'),rm:v('post-aluno-rm')},'res-post-alunos')">Criar</button>
+        <div class="response hidden" id="res-post-alunos"><div class="status"></div><pre></pre></div>
+      </div>
+      <div class="card">
+        <h2><span class="badge put">PUT</span> Atualizar aluno</h2>
+        <div class="form-row">
+          <div><label>ID</label><input id="put-aluno-id" placeholder="Ex: 1"></div>
+          <div><label>Nome</label><input id="put-aluno-nome" placeholder="Novo nome"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Email</label><input id="put-aluno-email" placeholder="Novo email"></div>
+          <div><label>RM</label><input id="put-aluno-rm" placeholder="Novo RM"></div>
+        </div>
+        <button class="btn-primary" onclick="req('PUT','/alunos/'+v('put-aluno-id'),{nome:v('put-aluno-nome'),email:v('put-aluno-email'),rm:v('put-aluno-rm')},'res-put-alunos')">Atualizar</button>
+        <div class="response hidden" id="res-put-alunos"><div class="status"></div><pre></pre></div>
+      </div>
+      <div class="card">
+        <h2><span class="badge delete">DELETE</span> Deletar aluno</h2>
+        <div style="margin-bottom:12px"><label>ID</label><input id="del-aluno-id" placeholder="Ex: 1" style="width:120px"></div>
+        <button class="btn-danger" onclick="req('DELETE','/alunos/'+v('del-aluno-id'),null,'res-del-alunos')">Deletar</button>
+        <div class="response hidden" id="res-del-alunos"><div class="status"></div><pre></pre></div>
+      </div>
+    </div>
+
+    <!-- PRODUTOS -->
+    <div id="tab-produtos" class="hidden">
+      <div class="card">
+        <h2><span class="badge get">GET</span> Listar todos os produtos</h2>
+        <button class="btn-primary" onclick="req('GET','/produtos',null,'res-get-produtos')">Executar</button>
+        <div class="response hidden" id="res-get-produtos"><div class="status"></div><pre></pre></div>
+      </div>
+      <div class="card">
+        <h2><span class="badge get">GET</span> Buscar produto por ID</h2>
+        <div style="margin-bottom:12px"><label>ID</label><input id="get-produto-id" placeholder="Ex: 1" style="width:120px"></div>
+        <button class="btn-primary" onclick="req('GET','/produtos/'+v('get-produto-id'),null,'res-getid-produtos')">Executar</button>
+        <div class="response hidden" id="res-getid-produtos"><div class="status"></div><pre></pre></div>
+      </div>
+      <div class="card">
+        <h2><span class="badge post">POST</span> Criar produto</h2>
+        <div class="form-row">
+          <div><label>Nome</label><input id="post-produto-nome" placeholder="Ex: Notebook"></div>
+          <div><label>Preço</label><input id="post-produto-preco" placeholder="Ex: 3500.00" type="number"></div>
+        </div>
+        <div><label>Estoque</label><input id="post-produto-estoque" placeholder="Ex: 10" type="number" style="width:200px"></div>
+        <br>
+        <button class="btn-primary" onclick="req('POST','/produtos',{nome:v('post-produto-nome'),preco:parseFloat(v('post-produto-preco')),estoque:parseInt(v('post-produto-estoque'))},'res-post-produtos')">Criar</button>
+        <div class="response hidden" id="res-post-produtos"><div class="status"></div><pre></pre></div>
+      </div>
+      <div class="card">
+        <h2><span class="badge put">PUT</span> Atualizar produto</h2>
+        <div class="form-row">
+          <div><label>ID</label><input id="put-produto-id" placeholder="Ex: 1"></div>
+          <div><label>Nome</label><input id="put-produto-nome" placeholder="Novo nome"></div>
+        </div>
+        <div class="form-row">
+          <div><label>Preço</label><input id="put-produto-preco" placeholder="Novo preço" type="number"></div>
+          <div><label>Estoque</label><input id="put-produto-estoque" placeholder="Novo estoque" type="number"></div>
+        </div>
+        <button class="btn-primary" onclick="req('PUT','/produtos/'+v('put-produto-id'),{nome:v('put-produto-nome'),preco:parseFloat(v('put-produto-preco')),estoque:parseInt(v('put-produto-estoque'))},'res-put-produtos')">Atualizar</button>
+        <div class="response hidden" id="res-put-produtos"><div class="status"></div><pre></pre></div>
+      </div>
+      <div class="card">
+        <h2><span class="badge delete">DELETE</span> Deletar produto</h2>
+        <div style="margin-bottom:12px"><label>ID</label><input id="del-produto-id" placeholder="Ex: 1" style="width:120px"></div>
+        <button class="btn-danger" onclick="req('DELETE','/produtos/'+v('del-produto-id'),null,'res-del-produtos')">Deletar</button>
+        <div class="response hidden" id="res-del-produtos"><div class="status"></div><pre></pre></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const BASE = '';
+    function v(id) { return document.getElementById(id).value; }
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['alunos','produtos'][i] === tab));
+      document.getElementById('tab-alunos').classList.toggle('hidden', tab !== 'alunos');
+      document.getElementById('tab-produtos').classList.toggle('hidden', tab !== 'produtos');
+    }
+    async function req(method, path, body, resId) {
+      const el = document.getElementById(resId);
+      el.classList.remove('hidden');
+      el.querySelector('pre').textContent = 'Carregando...';
+      try {
+        const opts = { method, headers: {'Content-Type':'application/json'} };
+        if (body) opts.body = JSON.stringify(body);
+        const res = await fetch(BASE + path, opts);
+        const status = el.querySelector('.status');
+        status.textContent = res.status + ' ' + res.statusText;
+        status.className = 'status ' + (res.ok ? 'ok' : 'err');
+        const text = await res.text();
+        try { el.querySelector('pre').textContent = JSON.stringify(JSON.parse(text), null, 2); }
+        catch { el.querySelector('pre').textContent = text || '(sem conteúdo)'; }
+      } catch(e) {
+        el.querySelector('.status').textContent = 'Erro de conexão';
+        el.querySelector('.status').className = 'status err';
+        el.querySelector('pre').textContent = e.message;
+      }
+    }
+  </script>
+</body>
+</html>
